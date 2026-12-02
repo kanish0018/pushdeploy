@@ -57,6 +57,7 @@ without an explanation. Start with:
 - [02 — Deploy a site by hand](docs/02-hand-deploy-guide.md)
 - [03 — The deploy engine](docs/03-deploy-engine.md)
 - [04 — The webhook: a GitHub push starts a deploy by itself](docs/04-webhook.md)
+- [05 — The build step: pushed code is built, then deployed](docs/05-build-step.md)
 
 ## Cost
 
