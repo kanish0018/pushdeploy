@@ -53,6 +53,16 @@ phases:
         else
           OUTPUT_DIR="${SITE_DIR:-.}"
         fi
+        # A snapshot of this push: the same finished files, under
+        # previews/<short commit id>/. The snapshot is both the preview
+        # link for this push and the source a rollback copies back from.
+        # CODEBUILD_RESOLVED_SOURCE_VERSION is the full commit id of
+        # the push; "manual" when the build was started by hand.
+        # cut -c1-7 keeps the first 7 characters (plain shell, so it
+        # works in any shell, not just bash).
+        SHORT_SHA=$(printf '%s' "${CODEBUILD_RESOLVED_SOURCE_VERSION:-manual}" | cut -c1-7)
+        echo "Saving snapshot to s3://$BUCKET/previews/$SHORT_SHA/"
+        aws s3 sync "$OUTPUT_DIR" "s3://$BUCKET/previews/$SHORT_SHA/" --delete
         echo "Uploading $OUTPUT_DIR to s3://$BUCKET"
         aws s3 sync "$OUTPUT_DIR" "s3://$BUCKET" --delete
       # Tell CloudFront to throw away its old cached copies, so the new
