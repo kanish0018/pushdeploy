@@ -115,7 +115,7 @@
     <h1>Every deployment, in one place.</h1>
     <p class="lead" id="status">Loading deployments…</p>
     <ul id="deployments"></ul>
-    <p class="small">Newest first. Each row links to the live site and the build logs.</p>
+    <p class="small">Newest first. Each row links to the live site, the preview of that push, and the build logs.</p>
   </main>
   <script>
     // The API URL that dashboard/setup.py printed. Paste the real one
@@ -188,6 +188,14 @@
           site.rel = "noopener";
           site.textContent = "View live site";
           links.appendChild(site);
+        }
+        if (item.preview_url) {
+          const preview = document.createElement("a");
+          preview.href = item.preview_url;
+          preview.target = "_blank";
+          preview.rel = "noopener";
+          preview.textContent = "Preview";
+          links.appendChild(preview);
         }
         if (item.log_url) {
           const logs = document.createElement("a");
