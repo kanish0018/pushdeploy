@@ -1,0 +1,65 @@
+# Build instructions for CodeBuild. This file is the recipe a build follows:
+# which commands run, in which order. CodeBuild reads it from the site
+# repository (see build/README.md for where it lives).
+#
+# Settings this build reads from the CodeBuild project (set by
+# build/setup.py). They are environment variables — named values attached
+# to the build — so they never appear in this file:
+#   BUCKET           the S3 bucket the finished site goes to (required)
+#   DISTRIBUTION_ID  the CloudFront distribution id (optional)
+#   SITE_DIR         the folder inside the repository that holds the
+#                    website (default ".", the repository root;
+#                    "demo-site" for the demo site in this repo)
+# None of these are secret, so they are safe to pass this way.
+
+version: 0.2
+
+phases:
+  install:
+    # The standard CodeBuild image already has node and npm installed,
+    # so there is nothing to install. This phase just proves they are
+    # there, so a broken image shows up here instead of later.
+    commands:
+      - |
+        echo "Node version: $(node --version), npm version: $(npm --version)"
+
+  build:
+    commands:
+      # If the site has a package.json, it is a project that needs
+      # building: install its dependencies, then run its build script.
+      # The build script writes the finished site into a dist/ folder.
+      # (npm ci installs exactly what package-lock.json lists, so the
+      # build is the same every time — the site repository needs a
+      # package-lock.json next to its package.json.)
+      # If there is no package.json, the site is plain files already
+      # (HTML, CSS, images) and there is nothing to build.
+      - |
+        if [ -f "${SITE_DIR:-.}/package.json" ]; then
+          cd "${SITE_DIR:-.}"
+          npm ci
+          npm run build
+          cd "$CODEBUILD_SRC_DIR"
+        else
+          echo "No package.json in ${SITE_DIR:-.}, nothing to build."
+        fi
+
+  post_build:
+    commands:
+      # The folder to upload: dist/ when the site was built, the site
+      # folder itself when it was plain files.
+      - |
+        if [ -d "${SITE_DIR:-.}/dist" ]; then
+          OUTPUT_DIR="${SITE_DIR:-.}/dist"
+        else
+          OUTPUT_DIR="${SITE_DIR:-.}"
+        fi
+        echo "Uploading $OUTPUT_DIR to s3://$BUCKET"
+        aws s3 sync "$OUTPUT_DIR" "s3://$BUCKET" --delete
+      # Tell CloudFront to throw away its old cached copies, so the new
+      # site is what visitors see. Skipped when no distribution id is set.
+      - |
+        if [ -n "$DISTRIBUTION_ID" ]; then
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*'
+        else
+          echo "No distribution id set, skipping invalidation."
+        fi
