@@ -33,6 +33,7 @@ def _item(build_id, started_at, status="SUCCEEDED"):
         "finished_at": started_at,
         "log_url": "https://example.com/logs",
         "site_url": "https://d123.cloudfront.net",
+        "preview_url": "https://d123.cloudfront.net/previews/abc1234",
     }
 
 
