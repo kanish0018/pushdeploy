@@ -83,6 +83,9 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(item["finished_at"], "2026-12-02T14:00:00Z")
         self.assertEqual(item["log_url"], LOG_URL)
         self.assertEqual(item["site_url"], "https://d123.cloudfront.net")
+        self.assertEqual(
+            item["preview_url"], "https://d123.cloudfront.net/previews/abc1234"
+        )
 
     def test_failed_event_writes_failed_record(self):
         response, mock_table = self._run(_event("FAILED"))
@@ -125,6 +128,15 @@ class RecordTests(unittest.TestCase):
         response, mock_table = self._run(_event("SUCCEEDED"), env=env)
         self.assertEqual(response["status"], "error")
         mock_table.put_item.assert_not_called()
+
+    def test_empty_commit_means_no_preview_url(self):
+        event = _event("SUCCEEDED")
+        event["detail"]["additional-information"]["source-version"] = ""
+        response, mock_table = self._run(event)
+        self.assertEqual(response["status"], "recorded")
+        item = mock_table.put_item.call_args.kwargs["Item"]
+        self.assertEqual(item["commit"], "")
+        self.assertEqual(item["preview_url"], "")
 
 
 if __name__ == "__main__":
