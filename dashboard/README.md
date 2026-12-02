@@ -77,8 +77,8 @@ Push a change to main and watch a row appear:
    when the build starts, and its status changes to SUCCEEDED when
    the build finishes.
 3. Open `index.html`. The new deployment shows at the top, with the
-   commit, the time, a green badge, a link to the live site, and a
-   link to the build logs.
+   commit, the time, a green badge, a link to the live site, a link
+   to the preview of that push, and a link to the build logs.
 4. The API on its own: open the API URL in a browser — it returns the
    latest 20 deployments as JSON.
 
