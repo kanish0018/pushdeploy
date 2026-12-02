@@ -35,8 +35,6 @@ servers to manage. No bill — it runs on the AWS Free Tier.
 - **Architecture diagram** — the whole system on one page
   (`docs/architecture.svg`), drawn from code by
   `docs/make-architecture-diagram.py`.
-- **Demo video** — a 20-second walkthrough of the flow
-  (`docs/demo.mp4`).
 
 ## Before you use it
 
@@ -71,6 +69,6 @@ live demo needs the CloudFront distribution to exist first.
 
 ## Tests
 
-54 tests across the project, all passing — including 6 checks for
-the diagram and the demo video. Every test mocks AWS, so nothing
-here touches a real account.
+53 tests across the project, all passing — including 5 checks for
+the diagram. Every test mocks AWS, so nothing here touches a real
+account.
