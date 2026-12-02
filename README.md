@@ -59,6 +59,7 @@ without an explanation. Start with:
 - [04 — The webhook: a GitHub push starts a deploy by itself](docs/04-webhook.md)
 - [05 — The build step: pushed code is built, then deployed](docs/05-build-step.md)
 - [06 — The dashboard: every deployment in one place](docs/06-dashboard.md)
+- [07 — The extras: previews, rollback, and your own domain](docs/07-extras.md)
 
 ## Cost
 
