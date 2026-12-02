@@ -3,7 +3,7 @@
 
 One script wires a custom domain up to the CloudFront distribution:
 
-    python extras/domain.py --domain example.com \
+    python extras/domain.py --domain example.com \\
         --distribution-id E1234567890ABC
 
 What it does, in order:
