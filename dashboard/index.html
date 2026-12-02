@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PushDeploy — Deployments</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #fbbf24;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0 0 28px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      padding: 16px 0;
+      border-top: 1px solid #1e293b;
+      line-height: 1.5;
+    }
+
+    li:last-child { border-bottom: 1px solid #1e293b; }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .commit {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge.ok { background: #14532d; color: #86efac; }
+    .badge.bad { background: #450a0a; color: #fca5a5; }
+    .badge.idle { background: #1e293b; color: #94a3b8; }
+
+    .time {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .links {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin-right: 16px;
+    }
+
+    .links a:hover { text-decoration: underline; }
+
+    .small {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin: 28px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">PushDeploy · Deployments</p>
+    <h1>Every deployment, in one place.</h1>
+    <p class="lead" id="status">Loading deployments…</p>
+    <ul id="deployments"></ul>
+    <p class="small">Newest first. Each row links to the live site and the build logs.</p>
+  </main>
+  <script>
+    // The API URL that dashboard/setup.py printed. Paste the real one
+    // here after setup, for example:
+    //   https://abc123.execute-api.ap-south-1.amazonaws.com/deployments
+    // Until it is replaced, the page says so instead of loading anything.
+    const API_URL = "PASTE-THE-API-URL-HERE";
+
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("deployments");
+
+    // Green for a build that worked, red for one that failed or stopped,
+    // grey for one still running.
+    function badgeClass(status) {
+      if (status === "SUCCEEDED") return "ok";
+      if (status === "IN_PROGRESS") return "idle";
+      return "bad";
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "time unknown";
+      const date = new Date(iso);
+      if (isNaN(date.getTime())) return iso;
+      return date.toLocaleString();
+    }
+
+    function shortId(buildId) {
+      // The build id is a full ARN; the last part is the readable bit.
+      if (!buildId) return "";
+      return buildId.split(":").pop();
+    }
+
+    function render(deployments) {
+      listEl.innerHTML = "";
+      if (deployments.length === 0) {
+        statusEl.textContent = "No deployments yet. Push to main and one will appear here.";
+        return;
+      }
+      statusEl.textContent = deployments.length + " deployment" +
+        (deployments.length === 1 ? "" : "s") + ", newest first.";
+      deployments.forEach(function (item) {
+        const row = document.createElement("li");
+
+        const top = document.createElement("div");
+        top.className = "row-top";
+
+        const commit = document.createElement("span");
+        commit.className = "commit";
+        commit.textContent = (item.commit || "").slice(0, 7) || shortId(item.build_id);
+        top.appendChild(commit);
+
+        const badge = document.createElement("span");
+        badge.className = "badge " + badgeClass(item.status);
+        badge.textContent = (item.status || "unknown").replace("_", " ").toLowerCase();
+        top.appendChild(badge);
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = formatTime(item.finished_at || item.started_at);
+        top.appendChild(time);
+
+        row.appendChild(top);
+
+        const links = document.createElement("div");
+        links.className = "links";
+        if (item.site_url) {
+          const site = document.createElement("a");
+          site.href = item.site_url;
+          site.target = "_blank";
+          site.rel = "noopener";
+          site.textContent = "View live site";
+          links.appendChild(site);
+        }
+        if (item.log_url) {
+          const logs = document.createElement("a");
+          logs.href = item.log_url;
+          logs.target = "_blank";
+          logs.rel = "noopener";
+          logs.textContent = "Build logs";
+          links.appendChild(logs);
+        }
+        row.appendChild(links);
+
+        listEl.appendChild(row);
+      });
+    }
+
+    if (API_URL === "PASTE-THE-API-URL-HERE") {
+      statusEl.textContent = "No API URL set yet. Run dashboard/setup.py, then paste the API URL it prints into this file as API_URL.";
+    } else {
+      fetch(API_URL)
+        .then(function (response) { return response.json(); })
+        .then(function (data) { render(data.deployments || []); })
+        .catch(function (error) {
+          statusEl.textContent = "Could not load deployments: " + error.message;
+        });
+    }
+  </script>
+</body>
+</html>
