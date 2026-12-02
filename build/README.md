@@ -77,6 +77,14 @@ Either way, the upload uses `aws s3 sync --delete`, which also removes
 files from the bucket that are no longer in the site — so a deleted
 page really disappears.
 
+## Snapshots: one copy per push
+
+Every build also copies the finished files to
+`previews/<short commit>/` in the bucket — the same files, under a
+folder named after the push. That snapshot is the preview link for
+the push (see the dashboard row for it), and it is the source a
+rollback copies back from. See `extras/README.md` for both.
+
 ## Test it
 
 Push a change to main and watch it arrive:
