@@ -32,6 +32,8 @@ flags.
 
 ## Architecture
 
+![Architecture diagram](docs/architecture.svg)
+
 ```
 GitHub push → webhook → API Gateway → Lambda → CodeBuild
                                                         ↓
@@ -45,8 +47,23 @@ Dashboard ← DynamoDB ← deploy record        S3 (files) → CloudFront → vi
 - **S3** — the storage; holds the finished website files. The bucket stays private.
 - **CloudFront** — the delivery; serves the files fast, worldwide, over HTTPS.
 - **DynamoDB** — the notebook; records every deployment.
-- **Route 53 + ACM** — later: your own domain name and a free SSL certificate.
+- **Route 53 + ACM** — your own domain name and a free SSL certificate.
 - **IAM** — the keys; each piece gets only the permission it needs.
+
+## Demo
+
+[Watch the 20-second demo video](docs/demo.mp4) — push, build, live,
+dashboard, one caption at a time.
+
+Or run the live demo yourself, in three steps:
+
+1. Change one line in `demo-site/index.html`.
+2. Push to main.
+3. Watch the live page change about a minute later.
+
+The live demo needs the CloudFront distribution to exist first (see
+the hand-deploy guide) — until the account is verified, there is no
+live URL to watch change.
 
 ## Concepts
 
@@ -60,6 +77,7 @@ without an explanation. Start with:
 - [05 — The build step: pushed code is built, then deployed](docs/05-build-step.md)
 - [06 — The dashboard: every deployment in one place](docs/06-dashboard.md)
 - [07 — The extras: previews, rollback, and your own domain](docs/07-extras.md)
+- [08 — Shipping: README, diagram, demo, and release](docs/08-shipping.md)
 
 ## Cost
 
