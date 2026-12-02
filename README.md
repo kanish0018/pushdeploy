@@ -42,6 +42,4 @@ without an explanation. Start with:
 
 ## Cost
 
-Designed for the AWS Free Tier. Before anything else, set the $50 budget alarm
-(see the hand-deploy guide). If the alarm ever fires, stop and check — nothing
-here should cost money at this scale.
+Designed for the AWS Free Tier. 
