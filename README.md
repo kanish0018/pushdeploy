@@ -56,6 +56,7 @@ without an explanation. Start with:
 - [01 — S3, CloudFront, and IAM](docs/01-s3-cloudfront-iam.md)
 - [02 — Deploy a site by hand](docs/02-hand-deploy-guide.md)
 - [03 — The deploy engine](docs/03-deploy-engine.md)
+- [04 — The webhook: a GitHub push starts a deploy by itself](docs/04-webhook.md)
 
 ## Cost
 
