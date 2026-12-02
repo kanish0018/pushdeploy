@@ -1,13 +1,14 @@
 # Webhook
 
-A GitHub push starts a deploy by itself. GitHub calls a web address, the
-address wakes a Lambda function, and the function downloads the pushed
-code and runs the deploy engine on it.
+A GitHub push starts a build by itself. GitHub calls a web address, the
+address wakes a Lambda function, and the function checks the push is
+genuine and starts a CodeBuild build for that commit. The build builds
+the site and puts it live.
 
 ## What lives here
 
 - `handler.py` — the Lambda function. Checks the signature, ignores
-  anything that is not a push to main, downloads the commit, deploys it.
+  anything that is not a push to main, starts a CodeBuild build.
 - `setup.py` — creates the AWS pieces: the IAM role, the Lambda
   function, and the HTTP API with a POST /webhook route.
 - `requirements.txt` — boto3, the AWS SDK for Python.
@@ -25,22 +26,20 @@ python -c "import secrets; print(secrets.token_hex(32))"
 Then create everything in AWS:
 
 ```
-python webhook/setup.py --bucket pushdeploy-demo-kanish \
-    --distribution-id E1234567890ABC \
-    --webhook-secret 'paste-the-secret-here'
+python webhook/setup.py --webhook-secret 'paste-the-secret-here' \
+    --project-name pushdeploy-build
 ```
 
-The script prints the webhook URL at the end. `--distribution-id` is
-optional — without it the files are uploaded but the old cached copies
-stay until they expire. Running setup.py again is safe: if the role or
-the function already exists, they are reused and updated.
+`--project-name` is the CodeBuild project the function starts a build
+on (created by `build/setup.py`). The script prints the webhook URL at
+the end. Running setup.py again is safe: if the role or the function
+already exists, they are reused and updated.
 
 See what it would do without touching AWS:
 
 ```
-python webhook/setup.py --bucket pushdeploy-demo-kanish \
-    --distribution-id E1234567890ABC \
-    --webhook-secret 'paste-the-secret-here' --dry-run
+python webhook/setup.py --webhook-secret 'paste-the-secret-here' \
+    --project-name pushdeploy-build --dry-run
 ```
 
 ## Add the webhook in GitHub
@@ -64,10 +63,12 @@ Push a change to main and watch it arrive:
 1. Make a small change to the website repository and push it.
 2. In the AWS console, open the Lambda function
    `pushdeploy-webhook` → Monitor → Logs. Each push shows one run:
-   it downloads the commit, deploys it, and logs the files uploaded
-   and the invalidation id.
+   it checks the signature and starts a build, and logs the build id.
+   Then open CodeBuild → Build history to watch the build itself:
+   it checks out the commit, builds the site, uploads the files, and
+   invalidates CloudFront.
 3. In GitHub, the webhook's "Recent Deliveries" tab shows every call
-   and the response: 200 with `"status": "deployed"` on success,
+   and the response: 200 with `"status": "build_started"` on success,
    401 if the signature was wrong, 200 with `"status": "ignored"`
    for a ping or a push to another branch.
 
@@ -77,5 +78,4 @@ Push a change to main and watch it arrive:
 python -m unittest discover -s webhook/tests -v
 ```
 
-The tests mock urllib and the deploy engine, so they make no real AWS
-or network calls.
+The tests mock boto3, so they make no real AWS calls.
