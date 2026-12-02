@@ -41,15 +41,10 @@ your own domain.
 ## The demo — show, don't tell
 
 A demo is proof the thing works, in a form someone can follow. The
-demo video (`docs/demo.mp4`, 20 seconds) walks through the same
-diagram the README shows: push, build, live, dashboard — one caption
-at a time, no narration needed. It is short on purpose: a demo that
-runs long stops being a demo and becomes a lecture. The video is
-built with ffmpeg from the diagram itself, so it stays in step with
-the diagram — change the picture, re-render, and the demo matches.
-And the README also gives the live demo in three steps — change one
-line in the demo site, push, watch the live page change — because the
-strongest demo of a deploy tool is a real deploy. That live demo
+strongest demo of a deploy tool is a real deploy, so the README
+gives it in three steps — change one line in the demo site, push,
+watch the live page change. It is short on purpose: a demo that
+runs long stops being a demo and becomes a lecture. That live demo
 needs the CloudFront distribution to exist first, and the README
 says so plainly instead of pretending otherwise.
 
