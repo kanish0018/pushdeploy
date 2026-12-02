@@ -5,8 +5,8 @@ One script builds the five pieces a GitHub push needs to start a deploy
 by itself:
 
   1. An IAM role the Lambda function wears while it runs (the permission
-     to upload to S3, invalidate CloudFront, and write its own logs).
-  2. A deployment zip: handler.py plus the deploy engine, side by side.
+     to start builds and write its own logs).
+  2. A deployment zip: handler.py on its own.
   3. The Lambda function itself, with its settings in environment
      variables (never written in the code).
   4. An HTTP API (API Gateway) with a POST /webhook route that wakes
@@ -16,15 +16,13 @@ by itself:
 
 Usage (from the repo root):
 
-    python webhook/setup.py --bucket pushdeploy-demo-kanish \
-        --distribution-id E1234567890ABC \
-        --webhook-secret 'a-long-random-string'
+    python webhook/setup.py --webhook-secret 'a-long-random-string' \
+        --project-name pushdeploy-build
 
 See what it would do without touching AWS:
 
-    python webhook/setup.py --bucket pushdeploy-demo-kanish \
-        --distribution-id E1234567890ABC \
-        --webhook-secret 'a-long-random-string' --dry-run
+    python webhook/setup.py --webhook-secret 'a-long-random-string' \
+        --project-name pushdeploy-build --dry-run
 
 The webhook secret is the shared password between GitHub and this
 function. It is read from the --webhook-secret flag and is never
@@ -46,6 +44,7 @@ from botocore.exceptions import ClientError
 DEFAULT_REGION = "ap-south-1"
 DEFAULT_FUNCTION_NAME = "pushdeploy-webhook"
 DEFAULT_API_NAME = "pushdeploy-webhook"
+DEFAULT_PROJECT_NAME = "pushdeploy-build"
 
 # The trust policy: who is allowed to wear this role. Only the Lambda
 # service may assume it, and only so it can run a function.
@@ -73,18 +72,17 @@ POLICIES = [
 
 
 def build_zip():
-    """Pack handler.py and the deploy engine into one zip, in memory.
+    """Pack handler.py into a zip, in memory.
 
-    The zip is what Lambda runs. Both files sit at the top level of it,
-    so `import deploy` works inside handler.py.
+    The zip is what Lambda runs. The handler no longer downloads code
+    or deploys anything itself — the build does that — so it is the
+    only file the function needs.
     """
     here = Path(__file__).resolve().parent
     handler_path = here / "handler.py"
-    deploy_path = here.parent / "deploy-engine" / "deploy.py"
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.write(handler_path, "handler.py")
-        archive.write(deploy_path, "deploy.py")
     return buffer.getvalue()
 
 
@@ -97,15 +95,12 @@ def print_plan(args):
         print(f"[dry run]     {policy}")
     print("[dry run] Would build a deployment zip from:")
     print("[dry run]   webhook/handler.py")
-    print("[dry run]   deploy-engine/deploy.py")
     print(f"[dry run] Would create Lambda function: {args.function_name}")
     print("[dry run]   Runtime: python3.12, handler: handler.lambda_handler")
     print("[dry run]   Timeout: 120s, memory: 512 MB")
     print("[dry run]   Environment variables (names only, values never printed):")
     print("[dry run]     GITHUB_WEBHOOK_SECRET=<from --webhook-secret>")
-    print(f"[dry run]     DEPLOY_BUCKET={args.bucket}")
-    if args.distribution_id:
-        print(f"[dry run]     DISTRIBUTION_ID={args.distribution_id}")
+    print(f"[dry run]     CODEBUILD_PROJECT={args.project_name}")
     print(f"[dry run] Would create HTTP API: {args.api_name}")
     print("[dry run]   Route: POST /webhook -> the Lambda function")
     print("[dry run]   Stage: $default (auto-deploy)")
@@ -121,7 +116,7 @@ def create_role(iam, role_name):
         role = iam.create_role(
             RoleName=role_name,
             AssumeRolePolicyDocument=json.dumps(TRUST_POLICY),
-            Description="PushDeploy webhook: lets the function deploy to S3 and CloudFront.",
+            Description="PushDeploy webhook: lets the function start builds.",
         )
         print(f"Created IAM role: {role_name}")
     except ClientError as error:
@@ -145,11 +140,9 @@ def create_or_update_function(lambda_client, args, role_arn, zip_bytes):
     environment = {
         "Variables": {
             "GITHUB_WEBHOOK_SECRET": args.webhook_secret,
-            "DEPLOY_BUCKET": args.bucket,
+            "CODEBUILD_PROJECT": args.project_name,
         }
     }
-    if args.distribution_id:
-        environment["Variables"]["DISTRIBUTION_ID"] = args.distribution_id
     try:
         function = lambda_client.create_function(
             FunctionName=args.function_name,
@@ -234,23 +227,17 @@ def main(argv=None):
         "(Lambda + API Gateway + IAM role)."
     )
     parser.add_argument(
-        "--bucket",
-        required=True,
-        help="S3 bucket the site deploys to, e.g. pushdeploy-demo-kanish",
-    )
-    parser.add_argument(
-        "--distribution-id",
-        default=None,
-        help="CloudFront distribution id, e.g. E1234567890ABC. "
-        "Optional — without it the files are uploaded but the old cached "
-        "copies stay until they expire.",
-    )
-    parser.add_argument(
         "--webhook-secret",
         required=True,
         help="the shared secret GitHub signs requests with. "
         "Never printed. Generate one with: "
         "python -c \"import secrets; print(secrets.token_hex(32))\"",
+    )
+    parser.add_argument(
+        "--project-name",
+        default=DEFAULT_PROJECT_NAME,
+        help="CodeBuild project the webhook starts a build on "
+        f"(default {DEFAULT_PROJECT_NAME})",
     )
     parser.add_argument(
         "--region",
