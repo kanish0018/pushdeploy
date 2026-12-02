@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<marker id="head-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker>
+<marker id="head-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker>
+</defs>
+<rect width="1280" height="720" fill="#0f172a"/>
+<text x="40" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="700" fill="#fbbf24">PushDeploy — how a push becomes a live site</text>
+<text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#94a3b8">One push. Nobody types a command.</text>
+<rect x="100" y="120" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="220" y="147" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">GitHub</text>
+<text x="220" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">you push code to main</text>
+<rect x="380" y="120" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="500" y="147" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Webhook</text>
+<text x="500" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">GitHub calls out: new code</text>
+<rect x="660" y="120" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="780" y="147" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">API Gateway</text>
+<text x="780" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">the front door</text>
+<rect x="940" y="120" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="1060" y="147" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Lambda</text>
+<text x="1060" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">starts the build</text>
+<line x1="340" y1="152" x2="380" y2="152" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<line x1="620" y1="152" x2="660" y2="152" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<line x1="900" y1="152" x2="940" y2="152" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<rect x="100" y="270" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="220" y="297" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Visitor</text>
+<text x="220" y="320" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">opens the site</text>
+<rect x="380" y="270" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="500" y="297" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">CloudFront</text>
+<text x="500" y="320" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">serves it worldwide</text>
+<rect x="660" y="270" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="780" y="297" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">S3</text>
+<text x="780" y="320" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">holds the finished files</text>
+<rect x="940" y="270" width="240" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="1060" y="297" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">CodeBuild</text>
+<text x="1060" y="320" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">builds the site</text>
+<line x1="1060" y1="184" x2="1060" y2="270" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<line x1="940" y1="302" x2="900" y2="302" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<line x1="660" y1="302" x2="620" y2="302" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<line x1="380" y1="302" x2="340" y2="302" stroke="#fbbf24" stroke-width="2" marker-end="url(#head-gold)"/>
+<rect x="40" y="420" width="240" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="160" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Dashboard</text>
+<text x="160" y="470" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">every deployment, in one place</text>
+<rect x="320" y="420" width="200" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="420" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">API Lambda</text>
+<text x="420" y="470" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">serves the latest 20</text>
+<rect x="560" y="420" width="200" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="660" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">DynamoDB</text>
+<text x="660" y="470" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">one record per build</text>
+<rect x="800" y="420" width="200" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="900" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Record Lambda</text>
+<text x="900" y="470" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">writes the record</text>
+<rect x="1040" y="420" width="200" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="1140" y="447" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">EventBridge</text>
+<text x="1140" y="470" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">wakes up on build events</text>
+<line x1="1060" y1="334" x2="1140" y2="420" stroke="#38bdf8" stroke-width="2" marker-end="url(#head-sky)"/>
+<text x="1100" y="369" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-style="italic" fill="#94a3b8">build changes state</text>
+<line x1="320" y1="452" x2="280" y2="452" stroke="#38bdf8" stroke-width="2" marker-end="url(#head-sky)"/>
+<line x1="560" y1="452" x2="520" y2="452" stroke="#38bdf8" stroke-width="2" marker-end="url(#head-sky)"/>
+<line x1="800" y1="452" x2="760" y2="452" stroke="#38bdf8" stroke-width="2" marker-end="url(#head-sky)"/>
+<line x1="1040" y1="452" x2="1000" y2="452" stroke="#38bdf8" stroke-width="2" marker-end="url(#head-sky)"/>
+<rect x="100" y="540" width="520" height="124" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="120" y="568" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#fbbf24">Previews &amp; rollback</text>
+<text x="120" y="592" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">Every build also saves a snapshot under</text>
+<text x="120" y="611" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">previews/&lt;short commit&gt;/ in the bucket. That folder is</text>
+<text x="120" y="630" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">the preview link for the push — and the source a</text>
+<text x="120" y="649" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">rollback copies back from.</text>
+<rect x="660" y="540" width="520" height="124" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="680" y="568" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#fbbf24">Your own domain</text>
+<text x="680" y="592" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">Route 53 holds the DNS records and ACM issues a</text>
+<text x="680" y="611" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">free certificate (requested in us-east-1, the only</text>
+<text x="680" y="630" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">region CloudFront accepts). The domain points at</text>
+<text x="680" y="649" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="#cbd5e1">the same distribution.</text>
+<text x="640" y="692" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">PushDeploy — your own Netlify, on AWS</text>
+</svg>
