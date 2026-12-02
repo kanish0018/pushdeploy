@@ -62,6 +62,15 @@ def lambda_handler(event, context):
     log_url = info.get("logs", {}).get("deep-link", "")
     event_time = event.get("time", "")
 
+    # The preview link for this push: the snapshot the build wrote
+    # under previews/<short commit id>/. An empty commit means there
+    # is no snapshot to point at, so there is no preview link.
+    # Same shape as extras/preview.py, kept here so this function
+    # stays self-contained (its deployment zip holds only this file).
+    preview_url = (
+        site_url.rstrip("/") + "/previews/" + commit[:7] if commit else ""
+    )
+
     # 3. Keep what the table already knows about this build. A build
     # sends several events over its life — one when it starts, one when
     # it finishes — and the record is built up from all of them: the
@@ -80,6 +89,7 @@ def lambda_handler(event, context):
             "finished_at": existing.get("finished_at", ""),
             "log_url": log_url,
             "site_url": site_url,
+            "preview_url": preview_url,
         }
         if status == "IN_PROGRESS":
             record["started_at"] = event_time
