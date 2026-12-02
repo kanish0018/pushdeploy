@@ -52,10 +52,7 @@ Dashboard ← DynamoDB ← deploy record        S3 (files) → CloudFront → vi
 
 ## Demo
 
-[Watch the 20-second demo video](docs/demo.mp4) — push, build, live,
-dashboard, one caption at a time.
-
-Or run the live demo yourself, in three steps:
+Run the live demo yourself, in three steps:
 
 1. Change one line in `demo-site/index.html`.
 2. Push to main.
