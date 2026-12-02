@@ -32,23 +32,9 @@ Dashboard ← DynamoDB ← deploy record        S3 (files) → CloudFront → vi
 - **Route 53 + ACM** — later: your own domain name and a free SSL certificate.
 - **IAM** — the keys; each piece gets only the permission it needs.
 
-## Milestones
-
-Each milestone works on its own before the next one starts.
-
-| # | Milestone | Status |
-|---|-----------|--------|
-| 1 | Foundation — repo, AWS safety, one site deployed by hand | in progress |
-| 2 | Deploy engine — one command puts a folder live | not started |
-| 3 | Webhook — a GitHub push starts a deploy by itself | not started |
-| 4 | Build step — pushed code is built, then deployed | not started |
-| 5 | Dashboard — deployments, status, logs, URLs | not started |
-| 6 | Extras — preview URL per push, rollback, custom domain | not started |
-| 7 | Ship — README, architecture diagram, demo video, release | not started |
-
 ## Concepts
 
-Each milestone has a short concept note in `docs/` — plain words, no jargon
+Short concept notes in `docs/` — plain words, no jargon
 without an explanation. Start with:
 
 - [01 — S3, CloudFront, and IAM](docs/01-s3-cloudfront-iam.md)
@@ -59,10 +45,3 @@ without an explanation. Start with:
 Designed for the AWS Free Tier. Before anything else, set the $50 budget alarm
 (see the hand-deploy guide). If the alarm ever fires, stop and check — nothing
 here should cost money at this scale.
-
-## Owner
-
-Built for kanish Sharma ([kanish0018](https://github.com/kanish0018)) as a
-resume + GitHub project. Built with Muse as coding agent and teacher:
-each milestone is built, then its concept is explained, then one small
-hands-on task is done by kanish.
