@@ -1,4 +1,4 @@
-# Milestone 1 — Deploy a site by hand
+# Deploy a site by hand
 
 Goal: take the `demo-site/` folder in this repo and put it live on the
 internet, by hand, so you see S3 and CloudFront working before anything is
@@ -17,8 +17,8 @@ Region for everything below: **ap-south-1 (Mumbai)** — closest to you.
 3. **IAM user for this project.** In IAM, create a user called
    `pushdeploy-admin`. Attach the managed policies `AmazonS3FullAccess` and
    `CloudFrontFullAccess` for now — wide access, but only for this one user
-   on your own account, and only while learning. Later milestones narrow
-   this down to one scoped policy per piece (least privilege). Create an
+   on your own account, and only while learning. Later, this narrows
+   down to one scoped policy per piece (least privilege). Create an
    access key for the user only if you want to use the AWS CLI; otherwise
    work in the console as this user.
 
@@ -68,8 +68,8 @@ over HTTPS.
 3. Open the CloudFront URL again — you will probably still see the OLD
    page. That is the cache: CloudFront kept a copy at the edge.
 4. In CloudFront, create an **invalidation** for `/*`. Wait a minute,
-   reload — now the new page appears. This is why the deploy engine
-   (Milestone 2) must invalidate after every upload.
+   reload — now the new page appears. This is why the automated deploy engine
+   must invalidate after every upload.
 
 ## Clean up (optional)
 
@@ -82,6 +82,6 @@ budget alarm stays on regardless.
 - Files live in S3; nobody can open the bucket directly.
 - CloudFront is the only reader, and it serves the world fast over HTTPS.
 - A changed file does not appear until you invalidate the cache.
-- The deploy engine in Milestone 2 will do exactly these steps — create
+- The automated deploy engine will do exactly these steps — create
   bucket if needed, upload files, invalidate — with one command instead
   of clicks.
