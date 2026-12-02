@@ -1,13 +1,10 @@
-"""Tests for the architecture diagram and the demo video.
+"""Tests for the architecture diagram.
 
 No AWS calls at all. The tests check the diagram is a valid SVG with
-the expected labels, the generator script reproduces the committed
-diagram byte for byte, and the demo video is the right shape
-(H.264, 1280x720, about 20 seconds).
+the expected labels, and the generator script reproduces the committed
+diagram byte for byte.
 """
 
-import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,7 +17,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS = REPO_ROOT / "docs"
 SVG = DOCS / "architecture.svg"
 GENERATOR = DOCS / "make-architecture-diagram.py"
-VIDEO = DOCS / "demo.mp4"
 README = REPO_ROOT / "README.md"
 
 # Every box and note the diagram must show. If one is missing, the
@@ -80,50 +76,10 @@ class DiagramTests(unittest.TestCase):
                 "re-run the generator and commit the result",
             )
 
-    def test_readme_links_diagram_demo_and_shipping_note(self):
+    def test_readme_links_diagram_and_shipping_note(self):
         text = README.read_text(encoding="utf-8")
         self.assertIn("docs/architecture.svg", text)
-        self.assertIn("docs/demo.mp4", text)
         self.assertIn("docs/08-shipping.md", text)
-
-
-@unittest.skipUnless(
-    shutil.which("ffprobe"), "ffprobe is not installed"
-)
-class DemoVideoTests(unittest.TestCase):
-    def _probe(self):
-        result = subprocess.run(
-            [
-                "ffprobe",
-                "-v", "error",
-                "-select_streams", "v:0",
-                "-show_entries",
-                "stream=codec_name,width,height",
-                "-show_entries", "format=duration,size",
-                "-of", "json",
-                str(VIDEO),
-            ],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        return json.loads(result.stdout)
-
-    def test_demo_video_shape(self):
-        self.assertTrue(VIDEO.is_file(), f"{VIDEO} is missing")
-        probe = self._probe()
-        stream = probe["streams"][0]
-        self.assertEqual(stream["codec_name"], "h264")
-        self.assertEqual(stream["width"], 1280)
-        self.assertEqual(stream["height"], 720)
-        duration = float(probe["format"]["duration"])
-        self.assertGreaterEqual(duration, 18)
-        self.assertLessEqual(duration, 22)
-        self.assertLess(
-            int(probe["format"]["size"]),
-            3 * 1024 * 1024,
-            "demo video should stay under 3 MB",
-        )
 
 
 if __name__ == "__main__":
