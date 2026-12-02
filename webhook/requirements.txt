@@ -1,0 +1,2 @@
+# boto3 is the AWS SDK for Python — the library that talks to AWS for us.
+boto3>=1.28
