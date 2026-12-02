@@ -14,6 +14,22 @@ A developer connects a GitHub repository, pushes code, and PushDeploy:
 5. records the deployment and shows it on a dashboard, with a preview link
    for every push and one-click rollback.
 
+## Usage
+
+Deploy a folder of website files with one command:
+
+```
+pip install -r deploy-engine/requirements.txt
+python deploy-engine/deploy.py demo-site/ --bucket pushdeploy-demo-kanish --distribution-id E1234567890
+```
+
+The files go to the private S3 bucket, and CloudFront is told to fetch
+fresh copies, so the new version is live. `--distribution-id` is optional —
+without it the files are uploaded but the old cached copies stay until they
+expire. Add `--dry-run` to see what the command would do without touching
+AWS. See [deploy-engine/README.md](deploy-engine/README.md) for the full
+flags.
+
 ## Architecture
 
 ```
@@ -39,7 +55,10 @@ without an explanation. Start with:
 
 - [01 — S3, CloudFront, and IAM](docs/01-s3-cloudfront-iam.md)
 - [02 — Deploy a site by hand](docs/02-hand-deploy-guide.md)
+- [03 — The deploy engine](docs/03-deploy-engine.md)
 
 ## Cost
 
-Designed for the AWS Free Tier. 
+Designed for the AWS Free Tier. Before anything else, set the $50 budget alarm
+(see the hand-deploy guide). If the alarm ever fires, stop and check — nothing
+here should cost money at this scale.
