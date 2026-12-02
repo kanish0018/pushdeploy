@@ -1,4 +1,4 @@
-# Milestone 1 — Concepts: S3, CloudFront, and IAM
+# Concepts: S3, CloudFront, and IAM
 
 Plain words. Every term is explained the first time it appears.
 
@@ -31,7 +31,7 @@ Two ways to serve a website from S3:
    HTTPS comes free. The lock is called **OAC** (Origin Access Control) —
    it is just a rule that says "only CloudFront may open this bucket".
 
-For Milestone 1 you will upload the demo site to a bucket by hand and see
+Upload the demo site to a bucket by hand to see
 both ideas: the files sitting in S3, and CloudFront serving them.
 
 ## CloudFront — the delivery
